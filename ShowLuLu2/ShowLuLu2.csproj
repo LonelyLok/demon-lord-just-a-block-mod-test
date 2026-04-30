@@ -1,0 +1,54 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net472</TargetFramework>
+    <AssemblyName>ShowLuLu2</AssemblyName>
+    <RootNamespace>ShowLuLu2</RootNamespace>
+    <LangVersion>latest</LangVersion>
+    <GameDir Condition="'$(GameDir)' == ''">C:\Program Files (x86)\Steam\steamapps\common\DemonLordJustABlock</GameDir>
+    <GameManagedDir>$(GameDir)\DemonLordJustABlock_Data\Managed</GameManagedDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Lib.Harmony" Version="2.4.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="Assembly-CSharp">
+      <HintPath>$(GameManagedDir)\Assembly-CSharp.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+
+    <Reference Include="UnityEngine.CoreModule">
+      <HintPath>$(GameManagedDir)\UnityEngine.CoreModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <Target Name="PackageLocalMod" AfterTargets="Build">
+    <PropertyGroup>
+      <ModPackageDir>$(OutDir)LocalMods\ShowLuLu2</ModPackageDir>
+      <CodeModsPackageDir>$(ModPackageDir)\CodeMods</CodeModsPackageDir>
+    </PropertyGroup>
+
+    <MakeDir Directories="$(CodeModsPackageDir)" />
+
+    <Copy SourceFiles="mod.json"
+          DestinationFolder="$(ModPackageDir)"
+          SkipUnchangedFiles="true" />
+
+    <Copy SourceFiles="CodeMods\codemod.json"
+          DestinationFolder="$(CodeModsPackageDir)"
+          SkipUnchangedFiles="true" />
+
+    <Copy SourceFiles="$(TargetPath)"
+          DestinationFolder="$(CodeModsPackageDir)"
+          SkipUnchangedFiles="true" />
+
+    <Copy SourceFiles="$(OutDir)0Harmony.dll"
+          DestinationFolder="$(CodeModsPackageDir)"
+          SkipUnchangedFiles="true"
+          Condition="Exists('$(OutDir)0Harmony.dll')" />
+  </Target>
+
+</Project>
